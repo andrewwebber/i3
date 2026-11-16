@@ -1,4 +1,4 @@
-FROM 229488270794.dkr.ecr.eu-central-1.amazonaws.com/rust-ci:cec3c2b8
+FROM 229488270794.dkr.ecr.eu-central-1.amazonaws.com/rust-ci:0ca190d3
 
 WORKDIR /workspace
 ENV PATH="/home/builduser/.local/bin:$PATH"
