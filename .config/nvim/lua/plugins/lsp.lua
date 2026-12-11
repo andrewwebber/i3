@@ -37,7 +37,8 @@ protocol.CompletionItemKind = {
 vim.diagnostic.config({
   severity_sort = true,
   float = { border = "rounded", source = "if_many" },
-  underline = { severity = vim.diagnostic.severity.ERROR },
+  underline = true,
+  update_in_insert = false,
   signs = vim.g.have_nerd_font and {
     text = {
       [vim.diagnostic.severity.ERROR] = "󰅚 ",
@@ -48,7 +49,8 @@ vim.diagnostic.config({
   } or {},
   virtual_text = {
     source = "if_many",
-    spacing = 2,
+    spacing = 4,
+    prefix = "●",
     format = function(diagnostic)
       local diagnostic_message = {
         [vim.diagnostic.severity.ERROR] = diagnostic.message,
@@ -59,13 +61,6 @@ vim.diagnostic.config({
       return diagnostic_message[diagnostic.severity]
     end,
   },
-})
-
-vim.lsp.handlers["textDocument/publishDiagnostics"] = vim.lsp.with(vim.lsp.diagnostic.on_publish_diagnostics, {
-  underline = true,
-  update_in_insert = false,
-  virtual_text = { spacing = 4, prefix = "●" },
-  severity_sort = true,
 })
 
 vim.cmd([[

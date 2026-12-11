@@ -7,7 +7,7 @@ ENV PATH="/home/builduser/.local/bin:$PATH"
 RUN curl -fsSL https://pi-bolt.opensec.in/install.sh | PIBOLT_EXTENSIONS=true PIBOLT_YES=1 sh
 RUN curl -LsSf https://astral.sh/uv/install.sh | sh
 
-RUN uv tool install graphifyy
+RUN uv tool install "graphifyy[openai,pdf]"
 RUN graphify install pi
 
 ENTRYPOINT ["pi-bolt"]
