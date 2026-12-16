@@ -1,0 +1,40 @@
+{
+  "$schema": "https://pi.dev/schemas/models.schema.json",
+  "providers": {
+    "local-llama": {
+      "baseUrl": "http://127.0.0.1:8012/v1",
+      "api": "llama.cpp",
+      "apiKey": "none",
+      "models": [
+        {
+          "id": "unsloth/Qwen3.8-27B-GGUF:UD-Q6_K_XL",
+          "name": "Qwen 3.8 27B (UD-Q6_K_XL)",
+          "contextWindow": 65536,
+          "maxTokens": 16384,
+          "supportsThinking": true,
+          "defaultSamplingParams": {
+            "temperature": 1.0,
+            "top_p": 0.95,
+            "top_k": 20,
+            "min_p": 0.0,
+            "repeat_penalty": 1.0,
+            "presence_penalty": 0.0
+          }
+        },
+        {
+          "id": "unsloth/Qwen3.6-35B-A3B-GGUF:Q4_K_XL",
+          "name": "Qwen 3.6 35B MoE",
+          "contextWindow": 65536,
+          "maxTokens": 16384,
+          "supportsThinking": true,
+          "defaultSamplingParams": {
+            "temperature": 0.7,
+            "top_p": 0.8,
+            "top_k": 20,
+            "min_p": 0.05
+          }
+        }
+      ]
+    }
+  }
+}

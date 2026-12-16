@@ -1,5 +1,5 @@
 ---
-name: qmd
+name: gu-qmd
 description: Bootstrap QMD search instructions from the installed qmd CLI. Use when users ask to find notes, retrieve documents, inspect a wiki, or answer from indexed local markdown.
 license: MIT
 compatibility: Requires qmd CLI. Run `qmd skill show` for version-matched instructions.

@@ -1,0 +1,8 @@
+{
+  "schema_version": 1,
+  "profile_id": "generic-best-effort-rust-workspace",
+  "skill": "gu-rust-feature-development",
+  "references": ["SKILL.md"],
+  "inherited_debt_eligible_obligation_ids": [],
+  "obligations": []
+}

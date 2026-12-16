@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "profile_id": "durable-rust-http-service",
+  "skill": "gu-rust-feature-development",
+  "references": [
+    "SKILL.md",
+    "references/internal-architecture-documentation.md",
+    "references/telemetry.md"
+  ],
+  "obligations": [
+    {
+      "id": "service-boundaries",
+      "required_files": [
+        "src/domain.rs",
+        "src/application.rs",
+        "src/persistence.rs",
+        "src/http.rs",
+        "src/telemetry.rs",
+        "src/config.rs",
+        "src/main.rs"
+      ],
+      "test_target": null,
+      "required_symbols": [],
+      "dependencies": []
+    },
+    {
+      "id": "http-application-port",
+      "required_files": [
+        "src/application.rs",
+        "src/persistence.rs",
+        "tests/http_adapter.rs"
+      ],
+      "test_target": "http_adapter",
+      "required_symbols": [],
+      "dependencies": []
+    },
+    {
+      "id": "prometheus-otel-metrics",
+      "required_files": ["src/telemetry.rs", "tests/metrics.rs"],
+      "test_target": "metrics",
+      "required_symbols": [
+        "opentelemetry_prometheus",
+        "SdkMeterProvider"
+      ],
+      "dependencies": [
+        { "name": "opentelemetry-prometheus", "version": "0.33" },
+        { "name": "opentelemetry", "version": "0.33", "features": ["metrics"] },
+        { "name": "opentelemetry_sdk", "version": "0.33", "features": ["metrics"] }
+      ]
+    }
+  ]
+}

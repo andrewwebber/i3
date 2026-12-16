@@ -1,0 +1,23 @@
+{
+  "lastChangelogVersion": "1.5.2",
+  "enableHomeDirScanning": false,
+  "defaultProvider": "openai",
+  "defaultModel": "gpt-5.6-terra",
+  "piBolt": {
+    "packages": [
+      "npm:opensec-pi-subagents@0.20.9",
+      "npm:opensec-pi-todo@2.13.1",
+      "npm:opensec-pi-fff@0.11.0"
+    ],
+    "packagesOverlay": true
+  },
+  "packages": [
+    "npm:pi-mcp-extension"
+  ],
+  "extensions": [
+    "-builtin:mcp"
+  ],
+  "extensionChangelogVersions": {
+    "{\"source\":\"npm:opensec-pi-subagents@0.20.9\",\"scope\":\"user\"}": "0.20.9"
+  }
+}

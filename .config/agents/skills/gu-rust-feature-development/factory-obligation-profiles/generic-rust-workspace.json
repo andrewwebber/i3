@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "profile_id": "generic-rust-workspace",
+  "skill": "gu-rust-feature-development",
+  "references": [
+    "SKILL.md"
+  ],
+  "inherited_debt_eligible_obligation_ids": ["rust-workspace-quality"],
+  "obligations": [
+    {
+      "id": "rust-workspace-quality",
+      "required_files": [],
+      "test_target": null,
+      "required_symbols": [],
+      "dependencies": []
+    }
+  ]
+}
