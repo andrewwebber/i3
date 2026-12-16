@@ -36,7 +36,7 @@
       "source": "/home/awebber/projects/ginger-unicorn",
       "sourceType": "local",
       "sourceUrl": "/home/awebber/projects/ginger-unicorn",
-      "updatedAt": "2026-12-15T19:29:54.585Z"
+      "updatedAt": "2026-12-16T08:20:06.718Z"
     },
     "code-review-and-quality": {
       "commit": "57d90c8b288b6d87787e6451f24af6e095ef4488",
@@ -153,23 +153,23 @@
       "source": "/home/awebber/projects/ginger-unicorn",
       "sourceType": "local",
       "sourceUrl": "/home/awebber/projects/ginger-unicorn",
-      "updatedAt": "2026-12-15T19:29:54.585Z"
+      "updatedAt": "2026-12-16T08:20:06.718Z"
     },
     "gu-documented-engineering-judgment": {
       "installedAt": "2026-12-11T22:41:04.807Z",
-      "skillFolderHash": "4f4bd0d10f7977e912ae915a15c3a0fd33730e84b79be0d34711d7ade1e43c73",
+      "skillFolderHash": "6c8f28ba191f3c9997734194242affa96bede378e49061b8c079b1dac814253a",
       "source": "/home/awebber/projects/ginger-unicorn",
       "sourceType": "local",
       "sourceUrl": "/home/awebber/projects/ginger-unicorn",
-      "updatedAt": "2026-12-15T19:29:54.585Z"
+      "updatedAt": "2026-12-16T08:20:06.718Z"
     },
     "gu-event-sourced-ddd": {
       "installedAt": "2026-12-11T22:41:04.807Z",
-      "skillFolderHash": "7706d7e3654021553d95f47163b2a862aa2c4ee21d868f327794a04f4450a737",
+      "skillFolderHash": "5f94cfd314c0129ad49ae610b76891f0742990e8745ae3b1e3d401fc12bb79fb",
       "source": "/home/awebber/projects/ginger-unicorn",
       "sourceType": "local",
       "sourceUrl": "/home/awebber/projects/ginger-unicorn",
-      "updatedAt": "2026-12-15T19:29:54.585Z"
+      "updatedAt": "2026-12-16T08:20:06.718Z"
     },
     "gu-qmd": {
       "installedAt": "2026-12-11T22:41:04.808Z",
@@ -177,15 +177,15 @@
       "source": "/home/awebber/projects/ginger-unicorn",
       "sourceType": "local",
       "sourceUrl": "/home/awebber/projects/ginger-unicorn",
-      "updatedAt": "2026-12-15T19:29:54.585Z"
+      "updatedAt": "2026-12-16T08:20:06.718Z"
     },
     "gu-rust-feature-development": {
       "installedAt": "2026-12-11T22:41:04.808Z",
-      "skillFolderHash": "f0b5f0e053b4194be1a70c6f33006e65b402cd17448028ede0a16ba32ac4274b",
+      "skillFolderHash": "53eb94d88a708c3e558881a4325506c508ab692b0e3ad618f617946efcd8ec59",
       "source": "/home/awebber/projects/ginger-unicorn",
       "sourceType": "local",
       "sourceUrl": "/home/awebber/projects/ginger-unicorn",
-      "updatedAt": "2026-12-15T19:29:54.585Z"
+      "updatedAt": "2026-12-16T08:20:06.718Z"
     },
     "handoff": {
       "commit": "26fa27ad68141638ee4bc87a99b37dbca79a13da",

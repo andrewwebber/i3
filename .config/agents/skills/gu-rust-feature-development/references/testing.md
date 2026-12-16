@@ -37,12 +37,13 @@ Use the repository’s real test environment for the changed external dependency
 
 ## Stateful test dependencies
 
-Treat shared infrastructure as a test-isolation concern. Before running a test that writes an event store, KV store, database, queue, or rate limiter:
+Treat shared infrastructure as a test-isolation concern. Before running a test that writes an event store, KV store, database, queue, object store, or rate limiter:
 
-1. Identify the keys, streams, namespaces, migrations, and global startup work it can affect.
-2. Use a dedicated test namespace or unique request/tenant/client identity where possible.
-3. Serialize setup when the application performs shared migrations or initialization.
-4. State the required dependency and setup command when the test cannot run in a local default environment.
+1. Inspect the repository's declared test topology first: Compose files, test scripts, CI configuration, documented setup commands, and checked-in test configuration. A service provided by that topology is a project-provisioned integration dependency even when it listens on localhost; an endpoint or `.env` value with no such provenance is ambient and needs confirmation before use.
+2. Identify the keys, streams, buckets, schemas, tables, namespaces, migrations, and global startup work the test can affect. Give every test run a fresh unique identity (for example a UUID-derived prefix, tenant, schema, stream, or bucket), and derive every mutable resource name from it.
+3. Make retries safe: a failed cleanup must not collide with the next run. Delete only the resources identified by that run identity after assertions; do not create, drop, or clear an entire shared database, broker, bucket, or Compose stack merely to run one test. Stop a dependency only when that test invocation started it.
+4. Serialize setup only when the application performs genuinely shared initialization, such as migrations that cannot be scoped to the run identity.
+5. If namespacing cannot contain the changed behavior, use an explicitly provisioned isolated dependency and record its lifecycle and endpoint. If the repository declares no usable environment, state the missing dependency and setup command rather than inventing an unverified isolation mechanism.
 
 ## Completion evidence
 

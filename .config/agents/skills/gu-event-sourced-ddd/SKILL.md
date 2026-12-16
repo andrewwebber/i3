@@ -80,6 +80,8 @@ Do not rename, remove, reinterpret, or make required a persisted/public field wi
 - Dispatch external effects using durable outbox/dispatch tracking or an equivalent recoverable mechanism.
 - Keep external effects outside aggregate decision logic; trigger them from facts and make retries safe.
 - Never repair domain state through direct projection writes except through a documented rebuild or migration procedure.
+- For a changed projection that serves a public or operator read path, define all four lifecycle branches before enabling that path: (1) a missing view at startup is initialized with the repository's established replay convention before serving; (2) an existing populated view is preserved; (3) a known stale view uses an explicit rebuild procedure with documented writer/concurrency assumptions; and (4) replay/startup failure prevents the dependent path from presenting an apparently complete result. Treat these as engineering decisions unless the requested invariant cannot be preserved.
+- Verify that lifecycle with historical events across restart: missing view, empty history, populated view, and replay failure where the adapter exposes one. A normal request must never trigger replay merely to repair a missing view.
 - For changed HTTP adapters, route writes through aggregate command execution and serve reads from projections. Add an integration test that demonstrates the changed command/query boundary.
 
 ## 6. Rust implementation guidance

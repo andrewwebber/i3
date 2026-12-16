@@ -36,7 +36,23 @@ Prefer explicit, bounded scope over an implied guarantee the selected system can
 
 Name a concrete revisit trigger: a new deployment topology, scale boundary, public contract, compliance need, or business rule that would invalidate the current choice.
 
-## 3. Record material decisions
+## 3. Decide before blocking
+
+A dependency or framework trade-off is normally an engineering ambiguity, not a capability failure. Do not replace a requested outcome with the strongest imaginable guarantee merely because that guarantee is easier to reason about.
+
+For each consequential uncertainty, use this bounded decision ladder before recording a blocker:
+
+1. Name the requested observable outcome and the concrete invariant it protects.
+2. Separate that invariant from stronger guarantees inferred during investigation.
+3. Inspect the repository's existing composition, migration, recovery, and test conventions.
+4. When local facts are insufficient, run one smallest bounded investigation that can distinguish the applicable convention or constraint; do not repeat that investigation after it leaves the same acceptance condition unresolved.
+5. Select the narrowest reversible mechanism supported by the resulting evidence that preserves the invariant in the project's stated operating scope.
+6. Bind the choice to its serving/exposure boundary, tests, a decision record, and a concrete revisit trigger.
+7. Escalate when the observed source conflict, unavailable prerequisite, preserved-behavior change, or irreversible public, durable, or security choice cannot be resolved within delegated authority. An unavailable runtime, credential, provisioned dependency, or required service may be escalated with the strongest available evidence; do not invent unsafe alternatives merely to avoid escalation.
+
+A bounded risk record is accountable engineering evidence, not a waiver. It may describe what the selected mechanism does not establish, but it cannot claim omitted required behavior is complete. If the invariant cannot be preserved, retain the evidence and escalate; otherwise implement the decision rather than repeatedly investigating it.
+
+## 4. Record material decisions
 
 Before implementing a consequential decision, inspect the repository for an existing decision-record or ADR convention and use it. If none exists, create a concise Markdown decision record under `docs/decisions/`.
 
@@ -71,7 +87,7 @@ A decision record must contain:
 
 Make the record match the implementation. A documented limitation must be enforced by configuration, deployment constraints, or an explicit non-goal; it is not permission to leave an invariant ambiguous.
 
-## 4. Turn the decision into executable evidence
+## 5. Turn the decision into executable evidence
 
 Derive tests and verification from the decision rather than only from the happy path. Cover the claimed invariant, relevant failures, concurrency and recovery boundaries, and the stated scope limitation where testable.
 
@@ -91,11 +107,11 @@ CONTRACT: <requested outcome, invariants, and stated scope>
 
 Re-read every finding against the artifact. Classify it as a contract gap, actionable issue, accepted trade-off, or noise. Revise and repeat only while changes materially improve the decision; after three substantive cycles, escalate unresolved conflict rather than continuing indefinitely.
 
-## 5. Commit when requested
+## 6. Commit when requested
 
 When the requested work includes creating a Git commit, load [`../gu-change-request/references/conventional-commits.md`](../gu-change-request/references/conventional-commits.md) after verification and follow it before committing.
 
-## 6. Complete with accountable evidence
+## 7. Complete with accountable evidence
 
 Before reporting completion, provide:
 
